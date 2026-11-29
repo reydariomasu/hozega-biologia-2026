@@ -37,7 +37,7 @@ if(!topic){
  document.getElementById('start').onclick=start;
  function explainOption(option,index,q){
   if(index===q.ans)return 'Correcta: '+q.why;
-  return 'Esta alternativa no corresponde al concepto evaluado. La respuesta adecuada es «'+q.opts[q.ans]+'». '+q.why;
+  return 'La opción «'+option+'» no responde a lo que se pregunta. El concepto evaluado se identifica con «'+q.opts[q.ans]+'». '+q.why;
  }
  function show(){
   const q=selected[pos];
