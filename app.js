@@ -41,6 +41,7 @@ if(!topic){
  }
  function show(){
   const q=selected[pos];
+  const displayQuestion=q.kind==='truefalse'?(q.q.replace(/[¿?]/g,'').replace(/:\s*$/,'')+' '+q.opts[0]+'.'):q.q;
   const opts=shuffle(q.opts.map((o,i)=>({o,i})));
   const kindLabel={truefalse:'VERDADERO / FALSO',completion:'COMPLETA LA IDEA',matching:'RELACIONA EL CONCEPTO',application:'RAZONAMIENTO APLICADO',choice:'SELECCIÓN MÚLTIPLE'};
   let control='';
