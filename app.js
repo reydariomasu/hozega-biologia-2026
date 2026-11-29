@@ -37,20 +37,45 @@ if(!topic){
  document.getElementById('start').onclick=start;
  function explainOption(option,index,q){
   if(index===q.ans)return 'Correcta: '+q.why;
-  return 'No es correcta porque no responde al concepto solicitado. Revisa la diferencia entre «'+option+'» y la alternativa correcta «'+q.opts[q.ans]+'».';
+  return 'Esta alternativa no corresponde al concepto evaluado. La respuesta adecuada es «'+q.opts[q.ans]+'». '+q.why;
  }
  function show(){
   const q=selected[pos];
   const opts=shuffle(q.opts.map((o,i)=>({o,i})));
-  panel.innerHTML='<p class="muted">'+esc(studentData.name)+' · '+esc(studentData.grade)+' · '+esc(studentData.date)+'</p><div class="progress"><span style="width:'+(pos/selected.length*100)+'%"></span></div><p class="muted">Pregunta '+(pos+1)+' de '+selected.length+' · '+['Básica','Intermedia','Avanzada'][q.level]+' · Valor: '+levelPoints[q.level]+' punto(s) · Puntaje acumulado: '+score+'</p><p class="eyebrow">'+({truefalse:'VERDADERO / FALSO',completion:'COMPLETA LA IDEA',matching:'RELACIONA LOS CONCEPTOS',application:'RAZONAMIENTO APLICADO',choice:'SELECCIÓN MÚLTIPLE'}[q.kind]||'SELECCIÓN MÚLTIPLE')+'</p><h3 class="question">'+esc(q.q)+'</h3><div class="answers">'+opts.map(x=>'<label class="answer"><input type="radio" name="a" value="'+x.i+'"><span>'+esc(x.o)+'</span></label>').join('')+'</div><button class="btn" id="check" disabled>Comprobar respuesta</button><div id="feedback" aria-live="polite"></div>';
-  panel.querySelectorAll('input[name=a]').forEach(r=>r.onchange=()=>document.getElementById('check').disabled=false);
-  document.getElementById('check').onclick=()=>{
-   const chosen=panel.querySelector('input[name=a]:checked');if(!chosen)return;
-   const n=Number(chosen.value),ok=n===q.ans,pts=levelPoints[q.level];
-   if(ok){score+=pts;right++;}else wrong.push({q:q.q,chosen:q.opts[n],answer:q.opts[q.ans],why:q.why});
+  const kindLabel={truefalse:'VERDADERO / FALSO',completion:'COMPLETA LA IDEA',matching:'RELACIONA EL CONCEPTO',application:'RAZONAMIENTO APLICADO',choice:'SELECCIÓN MÚLTIPLE'};
+  let control='';
+  if(q.kind==='completion'){
+   control='<label class="answer completion-answer">Escribe la respuesta:<input id="completionInput" type="text" autocomplete="off" placeholder="Escribe aquí tu respuesta" aria-label="Completa la respuesta"></label>';
+  }else if(q.kind==='matching'){
+   control='<label class="answer matching-answer">Selecciona la correspondencia correcta:<select id="matchingSelect"><option value="">Elige una opción</option>'+opts.map(x=>'<option value="'+x.i+'">'+esc(x.o)+'</option>').join('')+'</select></label>';
+  }else{
+   control='<div class="answers">'+opts.map(x=>'<label class="answer"><input type="radio" name="a" value="'+x.i+'"><span>'+esc(x.o)+'</span></label>').join('')+'</div>';
+  }
+  panel.innerHTML='<p class="muted">'+esc(studentData.name)+' · '+esc(studentData.grade)+' · '+esc(studentData.date)+'</p><div class="progress"><span style="width:'+(pos/selected.length*100)+'%"></span></div><p class="muted">Pregunta '+(pos+1)+' de '+selected.length+' · '+['Básica','Intermedia','Avanzada'][q.level]+' · Valor: '+levelPoints[q.level]+' punto(s) · Puntaje acumulado: '+score+'</p><p class="eyebrow">'+(kindLabel[q.kind]||kindLabel.choice)+'</p><h3 class="question">'+esc(q.q)+'</h3>'+control+'<button class="btn" id="check" disabled>Comprobar respuesta</button><div id="feedback" aria-live="polite"></div>';
+  const check=document.getElementById('check');
+  const radios=panel.querySelectorAll('input[name=a]');
+  radios.forEach(r=>r.onchange=()=>check.disabled=false);
+  const completion=document.getElementById('completionInput');
+  if(completion)completion.oninput=()=>check.disabled=!completion.value.trim();
+  const matching=document.getElementById('matchingSelect');
+  if(matching)matching.onchange=()=>check.disabled=!matching.value;
+  check.onclick=()=>{
+   let n;
+   if(q.kind==='completion'){
+    const typed=completion.value.trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\\s+/g,' ');
+    const expected=String(q.opts[q.ans]).toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\\s+/g,' ');
+    n=typed===expected?q.ans:-1;
+   }else if(q.kind==='matching'){
+    n=Number(matching.value);
+   }else{
+    const chosen=panel.querySelector('input[name=a]:checked');if(!chosen)return;n=Number(chosen.value);
+   }
+   const ok=n===q.ans,pts=levelPoints[q.level];
+   const chosenText=n<0?(completion?completion.value.trim():'Respuesta no seleccionada'):q.opts[n];
+   if(ok){score+=pts;right++;}else wrong.push({q:q.q,chosen:chosenText,answer:q.opts[q.ans],why:q.why});
    const details=q.opts.map((o,i)=>'<p><b>'+(i===q.ans?'✓ ':'• ')+esc(o)+'</b><br>'+esc(explainOption(o,i,q))+'</p>').join('');
-   document.getElementById('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'"><b>'+(ok?'¡Respuesta correcta!':'Respuesta incorrecta')+'</b><p>'+(ok?'Obtienes '+pts+' punto(s).':'La alternativa correcta es: '+esc(q.opts[q.ans]))+'</p><p>'+esc(q.why)+'</p><hr>'+details+'</div>';
-   panel.querySelectorAll('input[name=a]').forEach(r=>r.disabled=true);
+   document.getElementById('feedback').innerHTML='<div class="feedback '+(ok?'good':'bad')+'"><b>'+(ok?'¡Respuesta correcta!':'Respuesta incorrecta')+'</b><p>'+(ok?'Obtienes '+pts+' punto(s).':'La respuesta correcta es: '+esc(q.opts[q.ans]))+'</p><p>'+esc(q.why)+'</p><hr>'+details+'</div>';
+   panel.querySelectorAll('input,select').forEach(el=>el.disabled=true);
    const b=document.getElementById('check');b.textContent=pos===selected.length-1?'Ver resultado':'Siguiente pregunta';b.disabled=false;
    b.onclick=()=>{pos++;if(pos===selected.length)finish();else show();};
   };
