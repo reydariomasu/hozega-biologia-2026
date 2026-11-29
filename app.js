@@ -52,7 +52,7 @@ if(!topic){
   }else{
    control='<div class="answers">'+opts.map(x=>'<label class="answer"><input type="radio" name="a" value="'+x.i+'"><span>'+esc(x.o)+'</span></label>').join('')+'</div>';
   }
-  panel.innerHTML='<p class="muted">'+esc(studentData.name)+' · '+esc(studentData.grade)+' · '+esc(studentData.date)+'</p><div class="progress"><span style="width:'+(pos/selected.length*100)+'%"></span></div><p class="muted">Pregunta '+(pos+1)+' de '+selected.length+' · '+['Básica','Intermedia','Avanzada'][q.level]+' · Valor: '+levelPoints[q.level]+' punto(s) · Puntaje acumulado: '+score+'</p><p class="eyebrow">'+(kindLabel[q.kind]||kindLabel.choice)+'</p><h3 class="question">'+esc(q.q)+'</h3>'+control+'<button class="btn" id="check" disabled>Comprobar respuesta</button><div id="feedback" aria-live="polite"></div>';
+  panel.innerHTML='<p class="muted">'+esc(studentData.name)+' · '+esc(studentData.grade)+' · '+esc(studentData.date)+'</p><div class="progress"><span style="width:'+(pos/selected.length*100)+'%"></span></div><p class="muted">Pregunta '+(pos+1)+' de '+selected.length+' · '+['Básica','Intermedia','Avanzada'][q.level]+' · Valor: '+levelPoints[q.level]+' punto(s) · Puntaje acumulado: '+score+'</p><p class="eyebrow">'+(kindLabel[q.kind]||kindLabel.choice)+'</p><h3 class="question">'+esc(displayQuestion)+'</h3>'+control+'<button class="btn" id="check" disabled>Comprobar respuesta</button><div id="feedback" aria-live="polite"></div>';
   const check=document.getElementById('check');
   const radios=panel.querySelectorAll('input[name=a]');
   radios.forEach(r=>r.onchange=()=>check.disabled=false);
