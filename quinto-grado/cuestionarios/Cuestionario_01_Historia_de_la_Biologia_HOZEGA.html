@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario N.º 01 - Historia de la Biología | HOZEGA</title>
+<style>
+:root{--navy:#183b72;--blue:#2463a6;--light:#eef5ff;--green:#16834a;--red:#c53636;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+main{max-width:900px;margin:24px auto;padding:16px}
+header{background:linear-gradient(120deg,#17366b,#2874b9);color:white;padding:26px;border-radius:18px}
+header h1{margin:0 0 8px;font-size:clamp(1.5rem,4vw,2.1rem)}header p{margin:4px 0}
+.panel{background:white;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 18px #1b355014}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font-size:1rem}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;background:var(--blue);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e7eef8;color:#183b72}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.progressrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:#334155}
+.bar{height:10px;background:#e6edf7;border-radius:20px;overflow:hidden;margin:10px 0 18px}.fill{height:100%;background:#2874b9;width:0;transition:width .25s}
+.qtitle{font-size:1.2rem;font-weight:700;margin:10px 0 18px}
+.option{display:flex;gap:12px;align-items:flex-start;border:1px solid #d7dfeb;padding:13px;border-radius:11px;margin:9px 0;cursor:pointer}
+.option input{width:auto;margin-top:4px}.option.correct{border-color:var(--green);background:#eaf8f0}.option.wrong{border-color:var(--red);background:#fff0f0}
+.feedback{padding:13px;border-radius:10px;margin-top:14px}.good{background:#e8f7ee;color:#125f37}.bad{background:#fff0f0;color:#982929}
+.small{font-size:.92rem;color:#526176}.hidden{display:none!important}.score{font-size:1.35rem;font-weight:800;color:var(--navy)}
+footer{text-align:center;color:#64748b;font-size:.85rem;padding:14px}
+@media(max-width:600px){main{padding:10px;margin:8px auto}.panel{padding:16px}header{padding:20px}}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;z-index:9999;top:10px;left:10px;background:#7f1d1d;color:#fff;padding:9px 13px;border-radius:9px;text-decoration:none;font:600 14px Arial;box-shadow:0 2px 8px #0003">← Volver al portal HOZEGA</a>
+<main>
+<header>
+  <h1>CUestionario automatizado N.º 01</h1>
+  <p><strong>HISTORIA DE LA BIOLOGÍA</strong></p>
+  <p>5.º grado de secundaria · Ciencia y Tecnología – Biología</p>
+  <p>IES Secundaria JEC “Horacio Zevallos Gámez” – HOZEGA · Palca, Lampa, Puno</p>
+  <p>Docente: Lic. Darío Rey Mamani Supo · Año escolar 2026</p>
+</header>
+
+<section class="panel" id="intro">
+ <h2>Datos informativos</h2>
+ <div class="meta">
+  <div><label for="student">Nombre y apellidos</label><input id="student" placeholder="Escribe tus nombres y apellidos"></div>
+  <div><label for="grade">Grado y sección</label><input id="grade" value="5.º de secundaria"></div>
+  <div><label for="date">Fecha</label><input id="date" type="date"></div>
+ </div>
+ <h3>Propósito de aprendizaje</h3>
+ <p>Reconocer la evolución histórica de la Biología, identificar los aportes de científicos destacados y explicar las características fundamentales de los seres vivos.</p>
+ <h3>Indicaciones</h3>
+ <ul>
+  <li>Se seleccionarán aleatoriamente 10 preguntas de un banco de 20.</li>
+  <li>Cada pregunta vale 2 puntos; el puntaje máximo es 20.</li>
+  <li>Tienes dos intentos por pregunta. Si fallas ambos, se mostrará la respuesta correcta y su explicación.</li>
+  <li>Lee la retroalimentación antes de continuar. Las alternativas cambian de orden.</li>
+ </ul>
+ <button id="start">Iniciar evaluación</button>
+</section>
+
+<section class="panel hidden" id="quiz">
+ <div class="progressrow"><span id="counter">Pregunta 1 de 10</span><span id="scorelive">Puntaje: 0 / 20</span></div>
+ <div class="bar"><div class="fill" id="fill"></div></div>
+ <div class="small" id="attempts">Intentos disponibles: 2</div>
+ <div class="qtitle" id="question"></div>
+ <div id="options"></div>
+ <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+ <div class="actions">
+  <button id="check">Comprobar respuesta</button>
+  <button id="next" class="hidden">Siguiente pregunta</button>
+ </div>
+</section>
+
+<section class="panel hidden" id="result">
+ <h2>Resultado de la evaluación</h2>
+ <p id="studentresult"></p>
+ <p class="score" id="finalscore"></p>
+ <p id="message"></p>
+ <h3>Autoevaluación</h3>
+ <p>Marca la opción que mejor describe tu aprendizaje:</p>
+ <label class="option"><input type="radio" name="self" value="Logré comprender los principales aportes y conceptos."> Logré comprender los principales aportes y conceptos.</label>
+ <label class="option"><input type="radio" name="self" value="Comprendí algunos contenidos y necesito repasar."> Comprendí algunos contenidos y necesito repasar.</label>
+ <label class="option"><input type="radio" name="self" value="Necesito reforzar la mayoría de los contenidos."> Necesito reforzar la mayoría de los contenidos.</label>
+ <div class="actions"><button id="again">Realizar otra versión</button><button class="secondary" id="print">Imprimir resultado</button></div>
+</section>
+<footer>“Líder Pionero de la sabiduría” · IES HOZEGA 2026</footer>
+</main>
+<script>
+const bank = [
+{q:"¿Cuál es la razón principal por la que se estudia Biología, según el material?",a:["Conocernos mejor y conocer el mundo en que vivimos","Aprender únicamente a clasificar animales","Estudiar exclusivamente las enfermedades","Reemplazar a las demás ciencias"],c:0,e:"El texto señala que la razón primordial es conocernos mejor a nosotros mismos y al mundo que habitamos."},
+{q:"¿Qué factores favorecieron el desarrollo de la Biología durante el Renacimiento?",a:["Observación directa, descubrimientos geográficos e interés social","Invención de la penicilina y secuenciación de genomas","Teoría celular y leyes de Mendel","Microscopía electrónica y bioinformática"],c:0,e:"El material destaca la observación directa, los descubrimientos geográficos y el interés de la sociedad."},
+{q:"¿A quiénes se atribuye la fabricación de un primer modelo comercial de microscopio compuesto hacia 1590?",a:["Hans y Zacharias Jansen","Robert Hooke y Antonie van Leeuwenhoek","Schleiden y Schwann","Watson y Crick"],c:0,e:"Los hermanos Hans y Zacharias Jansen asociaron dos lentes convergentes en tubos telescópicos."},
+{q:"¿Qué demostró Francesco Redi en 1668 mediante su experimento con carne en descomposición?",a:["Que las larvas procedían de huevos de moscas","Que las células eran unidades de los seres vivos","Que los microorganismos causaban enfermedades","Que los seres vivos evolucionan por selección natural"],c:0,e:"Redi mostró que las larvas provenían de huevos depositados por moscas y no surgían espontáneamente."},
+{q:"¿Por qué Robert Hooke es considerado importante en la historia de la Biología?",a:["Describió celdillas del corcho y utilizó el término “cells” en 1665","Descubrió la penicilina","Propuso la clasificación de cinco reinos","Formuló las leyes hereditarias"],c:0,e:"En Micrographia (1665), Hooke observó cortes de corcho y denominó “cells” a las celdillas."},
+{q:"¿Qué aportó Antonie van Leeuwenhoek a la Biología?",a:["Describió microorganismos como protozoos y bacterias, además de otras estructuras","Enunció la teoría de la selección natural","Desarrolló la nomenclatura binómica","Propuso la teoría celular junto con Schwann"],c:0,e:"Con microscopios de gran calidad describió mohos, protozoos, bacterias, espermatozoides y glóbulos rojos, entre otros."},
+{q:"¿Qué científico desarrolló la nomenclatura binómica para nombrar especies?",a:["Carl von Linneo","Francesco Redi","Louis Pasteur","Alexander Fleming"],c:0,e:"Linneo desarrolló un sistema que utiliza dos nombres: uno para el género y otro para la especie."},
+{q:"¿Qué dos ideas revolucionarias presentó Charles Darwin en El origen de las especies (1859)?",a:["Evolución biológica y selección natural","Generación espontánea y teoría celular","Homeostasis y metabolismo","Nomenclatura binómica y cinco reinos"],c:0,e:"El material atribuye a Darwin la explicación de la evolución biológica mediante la selección natural."},
+{q:"¿Quiénes enunciaron la teoría celular según el material?",a:["Matthias Schleiden y Theodor Schwann","Hans y Zacharias Jansen","Watson y Crick","Redi y Pasteur"],c:0,e:"Schleiden estudió tejidos vegetales y Schwann tejidos animales; sus trabajos contribuyeron a formular la teoría celular."},
+{q:"¿Qué conclusión obtuvo Louis Pasteur sobre el origen de los microorganismos?",a:["Todo ser vivo procede de otro y no surge por generación espontánea","Los microorganismos aparecen espontáneamente en sustancias estériles","Las bacterias carecen de vida independiente","Todos los microorganismos son beneficiosos"],c:0,e:"Sus experimentos mostraron que los microorganismos aparecían cuando los cultivos se exponían al ambiente, no en condiciones estériles."},
+{q:"¿Qué aporte se atribuye a Gregor Johann Mendel?",a:["Formuló las leyes hereditarias a partir de estudios con plantas","Descubrió la estructura tubular de la dentina","Inventó el proceso de pasteurización","Propuso los cinco reinos biológicos"],c:0,e:"Mendel formuló las leyes de la herencia a partir de sus investigaciones con plantas, presentadas en 1865."},
+{q:"¿Qué fenómeno estudió Hugo de Vries y qué término introdujo?",a:["La aparición súbita de variaciones heredables; las llamó mutaciones","La división celular; la llamó mitosis","La respuesta a estímulos; la llamó irritabilidad","La conservación interna; la llamó homeostasis"],c:0,e:"El texto indica que De Vries dio el nombre de mutación al proceso por el cual aparecen nuevas variedades o especies."},
+{q:"¿Qué describió Eduard Strasburger en sus investigaciones?",a:["La división celular y la constancia del número de cromosomas por especie vegetal","La doble hélice del ADN","La selección natural","La acción antibacteriana de la penicilina"],c:0,e:"Strasburger describió la división celular y afirmó que el número de cromosomas es constante y característico para cada especie vegetal."},
+{q:"¿Por qué es conocido Alexander Fleming?",a:["Por descubrir la lisozima y la penicilina","Por formular las leyes de la herencia","Por descubrir la célula en el corcho","Por proponer la clasificación binómica"],c:0,e:"Fleming fue reconocido por el descubrimiento de la lisozima y, especialmente, de la penicilina."},
+{q:"¿Qué propusieron James Watson y Francis Crick en 1953?",a:["Un modelo estructural del ADN","La teoría de los cinco reinos","La teoría de la generación espontánea","La nomenclatura binómica"],c:0,e:"Combinaron datos químicos y físicos del ADN y propusieron un modelo de su estructura."},
+{q:"¿Quién propuso en 1969 el esquema de clasificación de cinco reinos?",a:["R. H. Whittaker","Carl von Linneo","Hugo de Vries","Gregor Mendel"],c:0,e:"Whittaker propuso los reinos Monera, Protista, Fungi, Animalia y Plantae."},
+{q:"¿Qué significa irritabilidad en los seres vivos?",a:["Capacidad de percibir y responder a estímulos","Capacidad de mantener constante el medio interno","Transformación de materia y energía","Producción de descendientes"],c:0,e:"La irritabilidad es la respuesta ante estímulos internos o externos, como luz, temperatura, humedad o sonido."},
+{q:"¿Qué es la homeostasis?",a:["Mantener constantes las condiciones físicas y químicas del medio interno","Aumentar el tamaño corporal durante el desarrollo","Producir organismos semejantes","Cambiar de lugar para buscar alimento"],c:0,e:"La homeostasis mantiene el equilibrio interno mediante mecanismos adaptativos; por ejemplo, la transpiración ayuda a regular la temperatura."},
+{q:"¿Cuál definición corresponde al metabolismo?",a:["Conjunto de cambios de sustancias y transformaciones de energía en los seres vivos","Capacidad de responder a estímulos temporales","Proceso por el cual una especie cambia durante generaciones","Incremento del tamaño de un organismo"],c:0,e:"El metabolismo reúne las reacciones químicas necesarias para mantener la vida e intercambiar materia y energía."},
+{q:"¿Cuál afirmación describe correctamente la adaptación?",a:["Proceso de cambios que permite enfrentar condiciones ambientales, a menudo durante generaciones","Respuesta inmediata y breve ante cualquier estímulo","Mantenimiento constante de las condiciones internas","Producción de energía sin transformación de sustancias"],c:0,e:"La adaptación comprende cambios complejos y graduales; puede requerir muchas generaciones."},
+];
+let questions=[], index=0, attempts=2, score=0, answered=false, correctCount=0;
+const $=id=>document.getElementById(id);
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function start(){questions=shuffle(bank).slice(0,10);index=0;score=0;correctCount=0;$("intro").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render()}
+function render(){let item=questions[index];attempts=2;answered=false;$("counter").textContent=`Pregunta ${index+1} de 10`;$("scorelive").textContent=`Puntaje: ${score} / 20`;$("fill").style.width=`${index*10}%`;$("attempts").textContent="Intentos disponibles: 2";$("question").textContent=item.q;$("feedback").className="feedback hidden";$("feedback").textContent="";$("check").disabled=false;$("check").classList.remove("hidden");$("next").classList.add("hidden");let opts=shuffle(item.a.map((t,i)=>({t,correct:i===item.c})));$("options").innerHTML="";opts.forEach((o,i)=>{let label=document.createElement("label");label.className="option";let input=document.createElement("input");input.type="radio";input.name="answer";input.value=i;let span=document.createElement("span");span.textContent=String.fromCharCode(65+i)+") "+o.t;label.append(input,span);label.dataset.correct=o.correct;$("options").append(label)})}
+function check(){if(answered)return;let chosen=document.querySelector('input[name="answer"]:checked');if(!chosen){$("feedback").className="feedback bad";$("feedback").textContent="Selecciona una alternativa antes de comprobar.";return}let labels=[...document.querySelectorAll("#options .option")], selected=labels[Number(chosen.value)], isCorrect=selected.dataset.correct==="true";if(isCorrect){selected.classList.add("correct");score+=2;correctCount++;answered=true;finishQuestion(true)}else{selected.classList.add("wrong");attempts--;if(attempts>0){$("attempts").textContent=`Respuesta incorrecta. Te queda ${attempts} intento.`;$("feedback").className="feedback bad";$("feedback").textContent="Vuelve a analizar las alternativas y prueba una vez más. No se descuenta puntaje por este intento.";chosen.checked=false}else{answered=true;labels.forEach(l=>{if(l.dataset.correct==="true")l.classList.add("correct")});finishQuestion(false)}}}
+function finishQuestion(ok){let item=questions[index];$("scorelive").textContent=`Puntaje: ${score} / 20`;$("attempts").textContent=ok?"¡Correcto!":"Se agotaron los dos intentos.";let msg=ok?"¡Muy bien! Respuesta correcta. ":"Respuesta correcta señalada. ";$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=msg+item.e;$("check").disabled=true;$("next").classList.remove("hidden");$("next").textContent=index===9?"Ver resultado":"Siguiente pregunta"}
+function next(){index++;if(index<10)render();else showResult()}
+function showResult(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");let name=$("student").value.trim()||"Estudiante";$("studentresult").textContent=`Estudiante: ${name} · ${$("grade").value||"Grado no indicado"} · Fecha: ${$("date").value||"No consignada"}`;$("finalscore").textContent=`${score} / 20 puntos`;$("message").textContent=score>=18?"¡Excelente desempeño!":score>=14?"Buen trabajo. Repasa los aportes científicos y conceptos que aún generan dudas.":score>=11?"Vas avanzando; revisa la ficha y vuelve a practicar.":"Te recomendamos repasar el material y realizar otra versión del cuestionario."}
+$("start").addEventListener("click",start);$("check").addEventListener("click",check);$("next").addEventListener("click",next);$("again").addEventListener("click",()=>{document.querySelectorAll('input[name="self"]').forEach(x=>x.checked=false);start()});$("print").addEventListener("click",()=>window.print());
+$("date").value=new Date().toISOString().slice(0,10);
+</script>
+</body></html>
