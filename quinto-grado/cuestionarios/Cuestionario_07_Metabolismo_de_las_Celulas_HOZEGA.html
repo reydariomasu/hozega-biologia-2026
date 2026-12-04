@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario N.º 07 – Metabolismo de las Células | IES HOZEGA</title>
+<style>
+:root{--blue:#174a7e;--blue2:#eaf3fb;--green:#18864b;--red:#c83333;--ink:#202b36;--muted:#617080;--line:#d7e0e8}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+.wrap{max-width:900px;margin:24px auto;padding:18px}
+header,.panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 5px 20px #18324a12;margin-bottom:18px}
+header{text-align:center;border-top:8px solid var(--blue)}
+.kicker{color:var(--blue);font-weight:700;letter-spacing:.06em}
+h1{margin:8px 0;color:#b32125;font-size:clamp(1.45rem,4vw,2.2rem)}
+h2{color:var(--blue);margin-top:0}
+.sub{color:var(--muted);margin:4px}
+.motto{font-weight:700;color:var(--blue);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:5px}
+input{width:100%;padding:12px;border:1px solid #bac8d5;border-radius:9px;font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e8eef4;color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.progress{height:10px;background:#e6edf3;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;background:var(--green);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
+.question{font-size:1.13rem;font-weight:700;margin:18px 0}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:13px;border-radius:10px;margin:9px 0;cursor:pointer;background:#fff}
+.option input{width:auto;margin-top:5px}
+.option.correct{border:2px solid var(--green);background:#eaf8f0}
+.option.incorrect{border:2px solid var(--red);background:#fff0f0}
+.feedback{padding:12px;border-radius:9px;margin:12px 0;background:#f1f5f8}
+.feedback.good{background:#eaf8f0;border-left:5px solid var(--green)}
+.feedback.bad{background:#fff0f0;border-left:5px solid var(--red)}
+.small{color:var(--muted);font-size:.9rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hidden{display:none!important}
+.result{font-size:1.35rem;font-weight:700;color:var(--blue)}
+.self label{font-weight:400;margin:9px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;z-index:9999;top:10px;left:10px;background:#7f1d1d;color:#fff;padding:9px 13px;border-radius:9px;text-decoration:none;font:600 14px Arial;box-shadow:0 2px 8px #0003">← Volver al portal HOZEGA</a>
+<div class="wrap">
+<header>
+<div class="kicker">IES SECUNDARIA JEC “HORACIO ZEVALLOS GÁMEZ” – HOZEGA</div>
+<div class="sub">BIOLOGÍA · QUINTO GRADO DE SECUNDARIA · 2026</div>
+<h1>CUESTIONARIO N.º 07<br>“METABOLISMO DE LAS CÉLULAS”</h1>
+<div class="sub">Área: Ciencia y Tecnología – Biología</div>
+<div class="motto">“Líder Pionero de la sabiduría”</div>
+<div class="sub">Docente: Lic. Darío Rey Mamani Supo</div>
+</header>
+
+<section class="panel" id="intro">
+<h2>Datos informativos</h2>
+<div class="grid">
+<div><label for="student">Nombre y apellidos</label><input id="student" autocomplete="name" placeholder="Escribe tus nombres y apellidos"></div>
+<div><label for="grade">Grado y sección</label><input id="grade" value="5.º de secundaria" placeholder="Grado y sección"></div>
+<div><label for="date">Fecha</label><input id="date" type="date"></div>
+</div>
+<h2 style="margin-top:22px">Propósito de aprendizaje</h2>
+<p>Explicar el metabolismo celular y diferenciar el anabolismo del catabolismo; comprender la fotosíntesis, sus elementos, fases, productos y su importancia biológica.</p>
+<h2>Indicaciones</h2>
+<ul>
+<li>El banco contiene <b>20 preguntas</b>; en cada intento se presentan <b>10 preguntas aleatorias</b>.</li>
+<li>Cada pregunta vale 2 puntos. Puntaje máximo: <b>20 puntos</b>.</li>
+<li>Tienes dos intentos por pregunta. Si fallas ambos, se mostrará la respuesta correcta con su explicación.</li>
+<li>Lee la retroalimentación de cada alternativa para reforzar tu aprendizaje.</li>
+</ul>
+<button class="primary" id="start">Iniciar cuestionario</button>
+</section>
+
+<section class="panel hidden" id="quiz">
+<div class="meta"><span id="counter">Pregunta 1 de 10</span><span id="score">Puntaje: 0 / 20</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="small" id="attempts">Intentos disponibles: 2</div>
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="actions">
+<button class="primary" id="check">Comprobar respuesta</button>
+<button class="primary hidden" id="next">Siguiente pregunta</button>
+</div>
+</section>
+
+<section class="panel hidden" id="finish">
+<h2>Resultado de aprendizaje</h2>
+<p id="studentResult"></p>
+<div class="result" id="finalScore"></div>
+<p id="performance"></p>
+<h2>Autoevaluación</h2>
+<div class="self">
+<label><input type="checkbox" class="reflection"> Identifiqué las diferencias entre anabolismo y catabolismo.</label>
+<label><input type="checkbox" class="reflection"> Comprendí los elementos y las fases de la fotosíntesis.</label>
+<label><input type="checkbox" class="reflection"> Reconocí la importancia de la fotosíntesis para la vida.</label>
+<label><input type="checkbox" class="reflection"> Revisé las explicaciones de mis respuestas incorrectas.</label>
+</div>
+<p id="reflectionSummary" class="small"></p>
+<button class="primary" onclick="location.reload()">Volver a realizar el cuestionario</button>
+</section>
+<footer>IES HOZEGA 2026 · Material de aprendizaje elaborado a partir de la ficha “Metabolismo de las células”.</footer>
+</div>
+<script>
+const bank = [
+{q:"¿Qué significa etimológicamente la palabra “metabolismo”, según la ficha?",a:["Cambio o transformación","Crecimiento de tejidos","Liberación de oxígeno","Movimiento de sustancias"],c:0,e:["La voz griega metabolé significa “cambio, transformación”.","El crecimiento es una consecuencia de procesos anabólicos, no el significado etimológico.","La liberación de oxígeno ocurre en la fotosíntesis, pero no define la palabra.","El movimiento de sustancias no es el significado indicado en la ficha."]},
+{q:"¿Cuál es la definición de metabolismo celular presentada en el material?",a:["Conjunto de cambios de sustancia y transformaciones de energía en los seres vivos","Conjunto de movimientos que realizan los organismos","Proceso exclusivo de producción de glucosa","Descomposición de los alimentos fuera de las células"],c:0,e:["El metabolismo reúne cambios de sustancias y transformaciones de energía que ocurren en los seres vivos.","El movimiento no comprende todas las transformaciones metabólicas.","La producción de glucosa es solo un proceso asociado a ciertas rutas anabólicas.","El metabolismo ocurre en los seres vivos y no se limita a la digestión externa."]},
+{q:"¿Qué caracteriza principalmente al anabolismo?",a:["Forma moléculas complejas a partir de moléculas sencillas y requiere energía","Descompone moléculas complejas y libera energía","Transforma exclusivamente glucosa en oxígeno","Elimina todos los productos de desecho celulares"],c:0,e:["El anabolismo sintetiza biomoléculas complejas desde otras sencillas con requerimiento de energía.","La descripción corresponde al catabolismo.","La transformación indicada no define el anabolismo.","La eliminación de desechos no es la característica definitoria del anabolismo."]},
+{q:"¿Cuál de los siguientes procesos es un ejemplo de anabolismo citado en la ficha?",a:["Fotosíntesis","Respiración celular","Glucogenólisis","Glucólisis"],c:0,e:["La fotosíntesis sintetiza compuestos orgánicos y es un proceso anabólico.","La respiración celular se presenta como ejemplo de catabolismo.","La glucogenólisis degrada glucógeno y es catabólica.","La glucólisis degrada glucosa y se incluye entre los ejemplos catabólicos."]},
+{q:"¿Qué sucede durante el catabolismo?",a:["Las biomoléculas complejas se transforman en moléculas sencillas y se libera energía","Se forman moléculas complejas consumiendo energía","Se fija el CO₂ para formar glucosa únicamente","Se almacena energía formando enlaces sin degradación"],c:0,e:["Las rutas catabólicas degradan moléculas complejas y liberan energía, parte de ella conservada en ATP y transportadores reducidos.","La síntesis de moléculas complejas con gasto energético corresponde al anabolismo.","La fijación del CO₂ es una parte de la fotosíntesis, no la definición general del catabolismo.","El catabolismo implica degradación y liberación global de energía."]},
+{q:"¿Qué relación existe entre anabolismo y catabolismo en las células?",a:["Son procesos opuestos que funcionan coordinada y armónicamente","Son procesos independientes que nunca se relacionan","Ambos consumen energía en todas sus reacciones","Ambos consisten solamente en degradar moléculas"],c:0,e:["La ficha explica que son procesos contrarios, pero coordinados; la energía liberada por vías catabólicas puede activar vías anabólicas.","El material señala que funcionan de manera coordinada, no aislada.","El catabolismo libera energía globalmente; el anabolismo requiere energía.","La degradación corresponde al catabolismo, mientras que el anabolismo sintetiza."]},
+{q:"¿En qué orgánulo se desarrolla la fotosíntesis en las células vegetales?",a:["Cloroplasto","Mitocondria","Lisosoma","Aparato de Golgi"],c:0,e:["El cloroplasto contiene los tilacoides y el estroma donde ocurren las etapas fotosintéticas.","La mitocondria participa en la respiración celular.","El lisosoma interviene en la digestión intracelular.","El aparato de Golgi modifica y empaqueta sustancias; no es el orgánulo fotosintético."]},
+{q:"Según la ecuación global de la fotosíntesis, ¿qué sustancias se utilizan como reactivos principales?",a:["Dióxido de carbono y agua","Glucosa y oxígeno","ATP y NADPH","Oxígeno y agua"],c:0,e:["La ecuación global indica 6 CO₂ + 6 H₂O, con energía luminosa, para formar glucosa y oxígeno.","Glucosa y oxígeno aparecen como productos de la ecuación global.","ATP y NADPH participan en las etapas, pero no son los reactivos de la ecuación global presentada.","El oxígeno es un producto liberado, no uno de los reactivos principales."]},
+{q:"¿Cuál es la función de la luz en la fotosíntesis?",a:["Proporcionar la energía que impulsa el proceso","Aportar los átomos de carbono para fabricar glucosa","Actuar como fuente directa de electrones","Reemplazar a las enzimas fotosintetizadoras"],c:0,e:["La ficha identifica la luz como fuente de energía de la fotosíntesis.","El carbono que forma los compuestos orgánicos procede del CO₂.","El agua actúa como fuente de electrones en la fotosíntesis.","Las enzimas aceleran las reacciones; la luz no las reemplaza."]},
+{q:"¿Qué elemento químico se encuentra en el centro de la molécula de clorofila, según el material?",a:["Magnesio","Hierro","Calcio","Potasio"],c:0,e:["La ficha señala que la clorofila posee un átomo de magnesio en el centro de un anillo porfirínico.","El hierro no es el átomo central descrito para la clorofila en el material.","El calcio no ocupa el centro de la molécula de clorofila descrita.","El potasio no es el átomo central señalado."]},
+{q:"¿Por qué las hojas y muchas plantas se observan de color verde?",a:["Porque la clorofila refleja la luz verde que llega a nuestros ojos","Porque absorben completamente todas las longitudes de onda verdes","Porque no poseen pigmentos fotosintéticos","Porque la luz verde se transforma directamente en oxígeno"],c:0,e:["La ficha explica que la clorofila no absorbe la región verde como las demás regiones y esta se percibe reflejada.","La luz verde no es absorbida completamente por la clorofila descrita.","Las plantas fotosintéticas sí poseen clorofila y otros pigmentos.","El oxígeno se libera por la fotólisis del agua; no se forma por transformar luz verde."]},
+{q:"¿Qué función cumplen los pigmentos accesorios, como carotenoides y clorofila b?",a:["Absorben energía luminosa que no es captada por la clorofila principal","Fijan directamente el CO₂ en el ciclo de Calvin","Descomponen la glucosa para producir ATP","Transportan agua desde la raíz hasta las hojas"],c:0,e:["Los pigmentos accesorios amplían la captación de energía al absorber longitudes de onda que la clorofila no absorbe eficazmente.","La fijación del CO₂ ocurre en el ciclo de Calvin mediante la rubisco y la RuBP.","La degradación de glucosa corresponde a rutas catabólicas, no a la función de pigmentos accesorios.","El transporte de agua corresponde a tejidos conductores vegetales."]},
+{q:"¿Dónde ocurren las reacciones de la fase luminosa de la fotosíntesis?",a:["En las membranas de los tilacoides","En el estroma del cloroplasto","En el citoplasma celular","En la membrana externa del núcleo"],c:0,e:["La fase luminosa ocurre asociada a los tilacoides, donde se ubican los fotosistemas.","El estroma es el lugar de las reacciones de fijación del carbono descritas en la ficha.","El citoplasma no es el lugar indicado para la fase luminosa.","La membrana nuclear no participa en la fase luminosa."]},
+{q:"¿Qué productos se obtienen en la fase luminosa acíclica?",a:["ATP y NADPH, además de liberarse oxígeno por la fotólisis del agua","Solo ATP, sin fotólisis ni liberación de oxígeno","Glucosa y dióxido de carbono","ADP y NADP⁺ como productos energéticos finales"],c:0,e:["En el transporte acíclico participan los dos fotosistemas; se produce ATP, NADPH y la fotólisis del agua libera oxígeno.","La producción exclusiva de ATP sin fotólisis caracteriza el transporte cíclico descrito, no el acíclico.","La glucosa se forma a partir de la fijación del carbono en el ciclo de Calvin; el CO₂ es reactivo.","ADP y NADP⁺ son formas que se convierten durante las reacciones, no los productos energéticos indicados."]},
+{q:"¿Qué ocurre en la fotólisis del agua durante la fase luminosa?",a:["El agua se descompone y aporta electrones; se libera oxígeno","El CO₂ se descompone y libera glucosa","La glucosa se transforma en agua y dióxido de carbono","La clorofila se convierte en ribulosa bifosfato"],c:0,e:["La ficha explica que el agua se descompone por acción de la luz, reponiendo electrones del fotosistema II y liberando oxígeno.","El CO₂ no se descompone para liberar glucosa; se fija en el ciclo de Calvin.","La degradación de glucosa no es la fotólisis del agua.","La clorofila no se convierte en ribulosa bifosfato."]},
+{q:"¿Qué diferencia a la fase luminosa cíclica de la acíclica?",a:["En la cíclica participa solo el fotosistema I y se genera ATP, sin NADPH ni oxígeno","En la cíclica participan ambos fotosistemas y se libera oxígeno","En la cíclica se realiza el ciclo de Calvin y se forma glucosa","En la cíclica ocurre la fotólisis del agua y se produce NADPH"],c:0,e:["El transporte cíclico utiliza solo el fotosistema I y produce ATP; no hay fotólisis del agua, NADPH ni liberación de oxígeno.","La participación de ambos fotosistemas corresponde al transporte acíclico.","El ciclo de Calvin ocurre en el estroma durante la fijación del carbono.","La fotólisis del agua y la formación de NADPH corresponden al transporte acíclico."]},
+{q:"¿En qué región del cloroplasto se desarrolla el ciclo de Calvin?",a:["En el estroma","En el interior de los tilacoides","En la membrana externa del cloroplasto","En el espacio intermembrana"],c:0,e:["Las enzimas del ciclo de Calvin se encuentran en el estroma del cloroplasto.","Los tilacoides están asociados principalmente a las reacciones fotodependientes.","La membrana externa no es el lugar señalado para el ciclo.","El espacio intermembrana no es el sitio indicado en la ficha."]},
+{q:"¿Qué enzima cataliza la incorporación del CO₂ a la ribulosa 1,5-bifosfato (RuBP) en el ciclo de Calvin?",a:["Rubisco","ATP-asa","Plastoquinona","Ferredoxina"],c:0,e:["La rubisco cataliza la combinación del CO₂ con la RuBP durante la fijación del carbono.","La ATP-asa participa en la síntesis de ATP asociada al gradiente de protones.","La plastoquinona transporta electrones en la cadena fotosintética.","La ferredoxina participa en el transporte de electrones del fotosistema I."]},
+{q:"¿Cuál es el primer producto estable de la fijación del CO₂ en el ciclo de Calvin, según la ficha?",a:["Ácido 3-fosfoglicérico (PGA)","Glucosa","Ribulosa 1,5-bifosfato (RuBP)","Oxígeno molecular"],c:0,e:["El material identifica al ácido 3-fosfoglicérico (PGA), de tres carbonos, como primer producto estable.","La glucosa se obtiene después de varias reacciones del ciclo, no como primer producto estable.","La RuBP es el azúcar de cinco carbonos que acepta el CO₂ y se regenera en el ciclo.","El oxígeno se libera en la fase luminosa por la fotólisis del agua."]},
+{q:"¿Cuál es una razón central de la importancia biológica de la fotosíntesis señalada en el material?",a:["Produce materia orgánica y libera el oxígeno que se utiliza en la respiración celular","Consume todo el oxígeno atmosférico para formar dióxido de carbono","Es la única fuente de agua para los seres vivos","Impide que la energía solar llegue a los ecosistemas"],c:0,e:["La fotosíntesis produce materia orgánica y libera oxígeno; la ficha relaciona este proceso con la vida y la diversidad de la biosfera.","La fotosíntesis libera oxígeno, no consume todo el oxígeno atmosférico.","La fotosíntesis no es una fuente de agua para todos los seres vivos.","La fotosíntesis captura parte de la energía solar y la convierte en energía química; no bloquea la llegada de energía solar."]}
+];
+
+let selected=[], index=0, points=0, attempts=2, locked=false, chosen=null;
+const $=id=>document.getElementById(id);
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$("start").addEventListener("click",()=>{
+ if(!$("student").value.trim()||!$("date").value){alert("Completa tu nombre y apellidos y la fecha antes de iniciar.");return;}
+ selected=shuffle(bank).slice(0,10);index=0;points=0;
+ $("intro").classList.add("hidden");$("quiz").classList.remove("hidden");render();
+});
+function render(){
+ const item=selected[index];attempts=2;locked=false;chosen=null;
+ $("counter").textContent=`Pregunta ${index+1} de 10`;
+ $("score").textContent=`Puntaje: ${points} / 20`;
+ $("bar").style.width=`${index/10*100}%`;
+ $("attempts").textContent="Intentos disponibles: 2";
+ $("question").textContent=item.q;
+ $("feedback").className="feedback hidden";$("feedback").textContent="";
+ $("check").classList.remove("hidden");$("check").disabled=false;
+ $("next").classList.add("hidden");
+ const opts=shuffle(item.a.map((label,i)=>({label,correct:i===item.c,explanation:item.e[i]})));
+ $("options").innerHTML="";
+ opts.forEach((o,i)=>{
+  const lab=document.createElement("label");lab.className="option";lab.dataset.correct=o.correct;
+  const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=i;
+  radio.addEventListener("change",()=>{if(!locked)chosen=o;});
+  const span=document.createElement("span");span.textContent=o.label;
+  lab.append(radio,span);lab._option=o;$("options").append(lab);
+ });
+}
+$("check").addEventListener("click",()=>{
+ if(locked)return;
+ if(!chosen){alert("Selecciona una alternativa.");return;}
+ const item=selected[index];attempts--;
+ $("attempts").textContent=`Intentos disponibles: ${attempts}`;
+ const feedback=$("feedback");feedback.classList.remove("hidden","good","bad");
+ if(chosen.correct){
+  points+=2;locked=true;feedback.classList.add("good");
+  feedback.textContent="¡Muy bien! "+chosen.explanation;
+  $("options").querySelectorAll(".option").forEach(l=>{if(l._option.correct)l.classList.add("correct");});
+ }else{
+  feedback.classList.add("bad");
+  feedback.textContent="Respuesta no correcta. "+chosen.explanation;
+  $("options").querySelectorAll(".option").forEach(l=>{if(l._option===chosen)l.classList.add("incorrect");});
+  if(attempts===0){
+   locked=true;
+   const correctOption=[...$("options").querySelectorAll(".option")].find(l=>l._option.correct);
+   correctOption.classList.add("correct");
+   feedback.textContent+=" Se agotaron los dos intentos. La respuesta correcta es: "+correctOption.textContent+". "+correctOption._option.explanation;
+  }else{
+   $("options").querySelectorAll("input").forEach(r=>r.checked=false);chosen=null;
+  }
+ }
+ $("score").textContent=`Puntaje: ${points} / 20`;
+ if(locked){$("check").classList.add("hidden");$("next").classList.remove("hidden");}
+});
+$("next").addEventListener("click",()=>{
+ index++;
+ if(index<10)render();else finish();
+});
+function finish(){
+ $("quiz").classList.add("hidden");$("finish").classList.remove("hidden");
+ $("bar").style.width="100%";
+ const name=$("student").value.trim(), grade=$("grade").value.trim();
+ $("studentResult").textContent=`Estudiante: ${name} · ${grade} · Fecha: ${$("date").value}`;
+ $("finalScore").textContent=`Calificación: ${points} / 20`;
+ let msg=points>=18?"Logro destacado: demuestras un dominio sólido de los contenidos.":points>=14?"Logro esperado: comprendiste los contenidos principales; refuerza los aspectos por mejorar.":points>=11?"En proceso: revisa las explicaciones y vuelve a practicar.":"En inicio: estudia nuevamente la ficha y realiza otro intento para fortalecer tus aprendizajes.";
+ $("performance").textContent=msg;
+ const checks=[...document.querySelectorAll(".reflection")];
+ $("reflectionSummary").textContent="Autoevaluación completada: "+checks.filter(c=>c.checked).length+" de 4 criterios marcados.";
+ checks.forEach(c=>c.addEventListener("change",()=>{$("reflectionSummary").textContent="Autoevaluación completada: "+checks.filter(x=>x.checked).length+" de 4 criterios marcados.";}));
+}
+</script>
+</body>
+</html>
