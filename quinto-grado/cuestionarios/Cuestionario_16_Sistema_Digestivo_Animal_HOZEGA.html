@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario N.º 16 – Sistema Digestivo Animal | HOZEGA</title>
+<style>
+:root{--navy:#172554;--blue:#1d4ed8;--pale:#eff6ff;--green:#dcfce7;--greenb:#15803d;--red:#fee2e2;--redb:#b91c1c;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(1.45rem,4vw,2.15rem)}header p{margin:7px 0 0}
+main{max-width:900px;margin:22px auto;padding:0 14px}.panel,.question{background:white;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #0f172a12}
+h2{color:var(--navy);margin:0 0 12px;font-size:1.2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-weight:650;font-size:.92rem}input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;margin-top:5px;font:inherit}
+.progressline{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:10px 0}.progressline span{display:block;height:100%;width:0;background:#2563eb;transition:width .2s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#475569;font-weight:650;font-size:.92rem}
+.option{display:block;width:100%;text-align:left;border:1px solid #cbd5e1;background:#fff;border-radius:11px;padding:12px 14px;margin:9px 0;font:inherit;cursor:pointer}
+.option:hover:not(:disabled){border-color:#2563eb;background:#eff6ff}.option:disabled{cursor:default;opacity:1}
+.option.correct{background:var(--green);border:2px solid var(--greenb)}.option.wrong{background:var(--red);border:2px solid var(--redb)}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;background:#f1f5f9}.feedback.good{background:var(--green)}.feedback.bad{background:var(--red)}
+button.primary{background:#1d4ed8;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none}.small{font-size:.9rem;color:#64748b}
+.result{font-size:1.3rem;font-weight:800;color:var(--navy)}.self label{font-weight:500;margin:9px 0}
+footer{text-align:center;color:#64748b;padding:20px;font-size:.88rem}
+@media(max-width:520px){.panel,.question{padding:16px}header{padding:23px 14px}}
+</style></head>
+<body><a href="../index.html" style="position:fixed;z-index:9999;top:10px;left:10px;background:#7f1d1d;color:#fff;padding:9px 13px;border-radius:9px;text-decoration:none;font:600 14px Arial;box-shadow:0 2px 8px #0003">← Volver al portal HOZEGA</a>
+<header><div><strong>IES SECUNDARIA JEC “HORACIO ZEVALLOS GÁMEZ” – HOZEGA</strong></div>
+<h1>CUESTIONARIO N.º 16<br>“SISTEMA DIGESTIVO ANIMAL”</h1>
+<p>Biología · Quinto grado de secundaria · Año escolar 2026</p>
+<p><strong>Docente:</strong> Lic. Darío Rey Mamani Supo</p></header>
+<main>
+<section class="panel" id="student">
+<h2>Datos informativos</h2>
+<div class="grid">
+<label>Nombre y apellidos<input id="studentName" placeholder="Escribe tus nombres y apellidos" required></label>
+<label>Grado y sección<input id="grade" value="5.º de secundaria" required></label>
+<label>Fecha<input id="date" type="date" required></label>
+</div>
+</section>
+<section class="panel">
+<h2>Propósito de aprendizaje</h2>
+<p>Reconocer y explicar la organización y las características del sistema digestivo en animales invertebrados y vertebrados, relacionando sus estructuras con la ingestión, digestión, absorción y egestión.</p>
+<h2>Indicaciones</h2>
+<ul><li>Se presentarán <strong>10 preguntas seleccionadas aleatoriamente</strong> de un banco de 20.</li><li>Cada pregunta vale 2 puntos; el puntaje máximo es 20.</li><li>Tienes dos intentos por pregunta. Si fallas ambos, se mostrará la respuesta correcta y su explicación.</li><li>Lee la retroalimentación antes de continuar.</li></ul>
+</section>
+<section class="panel" id="quizPanel">
+<div class="meta"><span id="counter">Pregunta 1 de 10</span><span id="score">Puntaje: 0 / 20</span></div>
+<div class="progressline"><span id="progress"></span></div>
+<div id="questionHost"></div>
+<button class="primary" id="nextBtn" disabled>Siguiente pregunta</button>
+</section>
+<section class="panel hidden" id="results">
+<h2>Resultado de la evaluación</h2><p class="result" id="finalScore"></p><p id="studentSummary"></p>
+<h2>Autoevaluación</h2>
+<div class="self">
+<label><input type="checkbox"> Identifiqué las etapas de la digestión y sus funciones.</label>
+<label><input type="checkbox"> Reconocí las estructuras digestivas de invertebrados y vertebrados.</label>
+<label><input type="checkbox"> Comprendí las diferencias entre los sistemas digestivos de los animales.</label>
+<label><input type="checkbox"> Revisé las explicaciones de mis respuestas para mejorar mi aprendizaje.</label>
+</div>
+<p><strong>Reflexiona:</strong> ¿Qué estructura o tipo de sistema digestivo necesito estudiar con mayor profundidad?</p>
+<textarea id="reflection" style="width:100%;min-height:85px;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit"></textarea>
+<button class="primary" onclick="location.reload()">Volver a intentar con nuevas preguntas</button>
+</section>
+</main>
+<footer>“Líder Pionero de la sabiduría” · IES HOZEGA 2026</footer>
+<script>
+const bank = [["¿Qué proceso consiste en tomar el alimento del medio?", [["Ingestión", "Es la incorporación del alimento al organismo.", 1], ["Digestión", "La digestión transforma el alimento en moléculas más sencillas.", 0], ["Absorción", "La absorción incorpora nutrientes ya procesados.", 0], ["Egestión", "La egestión expulsa los residuos no aprovechables.", 0]]], ["¿Qué ocurre durante la digestión según el material?", [["Las macromoléculas se transforman en micromoléculas mediante enzimas", "Las enzimas participan en la descomposición de moléculas complejas.", 1], ["Los nutrientes pasan directamente a la sangre sin transformación", "El paso y aprovechamiento de nutrientes corresponde a la absorción.", 0], ["Se expulsan los residuos no aprovechables", "La expulsión de residuos corresponde a la egestión.", 0], ["El alimento se captura por filtración", "La filtración es una forma de ingestión, no la digestión.", 0]]], ["¿Cuál es la característica de un sistema digestivo incompleto?", [["Tiene una sola abertura que funciona como boca y ano", "La misma abertura sirve para ingresar alimento y expulsar residuos.", 1], ["Presenta boca y ano en extremos opuestos", "Esa es la característica de un sistema digestivo completo.", 0], ["Carece siempre de cavidad digestiva", "El sistema incompleto sí presenta una cavidad digestiva.", 0], ["Solo aparece en animales vertebrados", "El material lo relaciona con celenterados y platelmintos.", 0]]], ["¿Qué células de las esponjas capturan y digieren el alimento microscópico?", [["Coanocitos", "Los coanocitos tapizan conductos internos y participan en la captura y digestión intracelular.", 1], ["Amebocitos", "El material no los señala como las células que capturan el alimento mediante el collar.", 0], ["Cnidocitos", "Son células urticantes de los celenterados.", 0], ["Gastrodermis", "Es el tejido que tapiza la cavidad gastrovascular de los celenterados.", 0]]], ["En los celenterados, ¿qué estructura comunica con la boca y funciona como cavidad digestiva?", [["Cavidad gastrovascular", "La boca comunica con esta cavidad en forma de saco, tapizada por gastrodermis.", 1], ["Tiflosol", "El tiflosol es un repliegue intestinal de los anélidos.", 0], ["Buche", "El buche almacena temporalmente alimento en ciertos animales.", 0], ["Ciego pilórico", "En peces óseos, los ciegos pilóricos secretan enzimas.", 0]]], ["¿Qué afirmación describe correctamente la alimentación de las tenias?", [["Carecen de sistema digestivo y absorben nutrientes a través de la epidermis", "El material indica que las tenias se nutren por absorción a través de su epidermis.", 1], ["Poseen una rádula para raspar el alimento", "La rádula es una estructura característica de muchos moluscos.", 0], ["Presentan buche y molleja", "Estas estructuras aparecen en el tubo digestivo de las aves.", 0], ["Tienen linterna de Aristóteles", "Esta estructura corresponde a los erizos de mar.", 0]]], ["¿Qué estructura de los moluscos ayuda a raspar o captar el alimento?", [["Rádula", "La rádula aparece en el esquema y descripción de varios moluscos, como el caracol.", 1], ["Tiflosol", "El tiflosol se encuentra en el intestino de los anélidos.", 0], ["Linterna de Aristóteles", "Es el aparato masticador de los erizos de mar.", 0], ["Molleja", "La molleja tritura el alimento en las aves.", 0]]], ["¿Qué función cumple el tiflosol en los anélidos, según el documento?", [["Favorece la digestión y absorción de alimentos", "El tiflosol es un repliegue del intestino relacionado con ambos procesos.", 1], ["Almacena temporalmente el alimento", "El almacenamiento temporal se atribuye al buche o a partes del estómago rumiante.", 0], ["Produce veneno para capturar presas", "El material no atribuye esa función al tiflosol.", 0], ["Expulsa el alimento por una abertura única", "El tiflosol no es una abertura de salida.", 0]]], ["¿Qué aparato bucal presentan las mariposas?", [["Succionador", "El documento clasifica el aparato bucal de las mariposas como succionador.", 1], ["Masticador", "Se atribuye a grillos, saltamontes y mantis religiosa.", 0], ["Picador-chupador", "Se atribuye a zancudos y mosquitos.", 0], ["Lamedor", "Se atribuye a las moscas.", 0]]], ["¿Qué estructura utiliza el erizo de mar para raspar las rocas y obtener algas?", [["Linterna de Aristóteles", "Es una estructura semejante a una canastilla con cinco dientes quitinosos.", 1], ["Rádula", "Es propia de muchos moluscos, no del erizo de mar.", 0], ["Molleja", "Es una cámara muscular trituradora de las aves.", 0], ["Buche", "Almacena temporalmente alimento en ciertas aves.", 0]]], ["¿Cómo es el estómago de los condrictios, como el tiburón, según el texto?", [["Tiene forma de J y termina en una válvula pilórica", "El material describe el estómago en J y la válvula pilórica.", 1], ["Está dividido en cuatro cámaras", "El estómago tetralocular caracteriza a los mamíferos rumiantes.", 0], ["Presenta proventrículo y molleja", "Estas partes corresponden al sistema digestivo de las aves.", 0], ["Es una cavidad gastrovascular con una sola abertura", "Esa descripción corresponde al sistema digestivo incompleto.", 0]]], ["¿Qué función cumplen las válvulas en espiral del intestino de los condrictios?", [["Reducen la velocidad del paso del alimento y favorecen la absorción", "El documento relaciona las válvulas en espiral con el tránsito y la absorción.", 1], ["Producen saliva para humedecer el alimento", "La producción de saliva no es la función descrita.", 0], ["Almacenan el alimento antes de la digestión", "El almacenamiento no es la función que se atribuye a estas válvulas.", 0], ["Trituraran el alimento como una molleja", "La trituración mecánica se atribuye a la molleja de las aves.", 0]]], ["En los peces osteíctios, ¿dónde desembocan el hígado y el páncreas?", [["En el intestino", "El material señala que ambas glándulas desembocan en el intestino.", 1], ["En la boca", "El texto no indica que estas glándulas desemboquen en la boca.", 0], ["En la faringe", "La faringe se comunica con las branquias.", 0], ["En la cloaca", "La descripción de los osteíctios indica que el intestino termina en el ano.", 0]]], ["¿Qué característica permite a las ranas capturar presas con la lengua?", [["La lengua es protráctil y está fijada en su región anterior", "La región posterior puede emerger para atrapar presas, según el documento.", 1], ["La lengua posee una rádula ventral", "La rádula se describe en moluscos, no en ranas.", 0], ["La lengua forma parte de la linterna de Aristóteles", "La linterna de Aristóteles corresponde a los erizos de mar.", 0], ["La lengua se encuentra dentro de una molleja", "La molleja es una estructura digestiva de las aves.", 0]]], ["¿Qué estructura presentan las tortugas en lugar de dientes?", [["Pico denominado ranfoteca", "El documento señala que las tortugas carecen de dientes y presentan un pico llamado ranfoteca.", 1], ["Rádula córnea", "La rádula se asocia a moluscos.", 0], ["Linterna de Aristóteles", "Es propia de los erizos de mar.", 0], ["Molleja", "Es parte del sistema digestivo de las aves.", 0]]], ["En las aves, ¿qué órgano realiza la trituración del alimento?", [["Ventrículo o molleja", "El ventrículo posterior, llamado molleja, realiza la trituración mecánica.", 1], ["Proventrículo", "El proventrículo secreta enzimas y realiza digestión química.", 0], ["Buche", "El buche almacena temporalmente el alimento.", 0], ["Cloaca", "La cloaca es una cámara común para gametos, orina y heces.", 0]]], ["¿Cuál es la función del proventrículo de las aves?", [["Secretar enzimas para la digestión química", "El proventrículo es el estómago glandular anterior.", 1], ["Triturar mecánicamente el alimento", "La trituración mecánica corresponde al ventrículo o molleja.", 0], ["Almacenar temporalmente el alimento", "Esta función corresponde al buche.", 0], ["Absorber agua como el libro de los rumiantes", "El libro u omaso se relaciona con la absorción de agua.", 0]]], ["¿Cuál es el orden correcto de las cuatro cámaras del estómago rumiante según el material?", [["Panza, bonete, libro y cuajar", "El texto nombra rumen, redecilla, omaso y abomaso en ese orden.", 1], ["Bonete, panza, cuajar y libro", "El orden no coincide con la secuencia descrita en el documento.", 0], ["Panza, libro, bonete y cuajar", "El bonete precede al libro en la secuencia indicada.", 0], ["Cuajar, libro, panza y bonete", "El cuajar es la última cámara en el recorrido descrito.", 0]]], ["¿En qué cámara del estómago rumiante se secreta el jugo gástrico?", [["Cuajar o abomaso", "El documento identifica al cuajar como el verdadero estómago por secretar jugo gástrico.", 1], ["Panza o rumen", "La panza contiene bacterias que degradan celulosa.", 0], ["Bonete o redecilla", "El bonete participa en el almacenamiento temporal del alimento.", 0], ["Libro u omaso", "El libro se relaciona con la absorción de agua.", 0]]], ["¿Qué característica distingue a los herbívoros mamíferos, en comparación general con los carnívoros, según el documento?", [["Suelen presentar intestino más largo", "El texto indica intestino largo en herbívoros y corto en carnívoros.", 1], ["Siempre carecen de molares", "El material señala mayor número de molares en herbívoros.", 0], ["Presentan únicamente digestión intracelular", "Los mamíferos tienen digestión extracelular mediante glándulas anexas.", 0], ["Tienen una sola abertura digestiva", "Los mamíferos presentan tubo digestivo completo.", 0]]]];
+let quiz=[], index=0, score=0, attempts=0, locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+ const name=$('studentName').value.trim(), grade=$('grade').value.trim(), date=$('date').value;
+ if(!name||!grade||!date){alert('Completa nombre y apellidos, grado y sección, y fecha antes de iniciar.');return;}
+ quiz=shuffle(bank).slice(0,10).map(q=>{let opts=shuffle(q.options);return {...q,options:opts,correct:opts.findIndex(o=>o[2]===1)};});
+ $('student').classList.add('hidden');render();
+}
+function render(){
+ attempts=0;locked=false;$('nextBtn').disabled=true;
+ $('counter').textContent=`Pregunta ${index+1} de ${quiz.length}`;
+ $('score').textContent=`Puntaje: ${score} / 20`;
+ $('progress').style.width=`${index/quiz.length*100}%`;
+ const q=quiz[index];let host=$('questionHost');host.innerHTML='';
+ let title=document.createElement('h2');title.textContent=q.question;host.appendChild(title);
+ let note=document.createElement('p');note.className='small';note.textContent='Selecciona una alternativa. Dispones de dos intentos.';host.appendChild(note);
+ q.options.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o[0];b.onclick=()=>choose(i);host.appendChild(b);});
+ let fb=document.createElement('div');fb.id='feedback';fb.className='feedback hidden';host.appendChild(fb);
+}
+function choose(i){
+ if(locked)return;attempts++;
+ const q=quiz[index], buttons=[...$('questionHost').querySelectorAll('.option')], fb=$('feedback');
+ if(i===q.correct){
+   score+=2;locked=true;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');});
+   fb.className='feedback good';fb.textContent='¡Muy bien! '+q.options[i][1]+' Has obtenido 2 puntos.';
+   $('nextBtn').disabled=false;
+ }else{
+   buttons[i].classList.add('wrong');buttons[i].disabled=true;
+   fb.className='feedback bad';fb.textContent='Respuesta no correcta. '+q.options[i][1]+(attempts<2?' Puedes intentarlo una vez más.':'');
+   if(attempts>=2){
+     locked=true;buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');});
+     fb.textContent+=' La respuesta correcta es: '+q.options[q.correct][0]+'. '+q.options[q.correct][1];
+     $('nextBtn').disabled=false;
+   }
+ }
+ $('score').textContent=`Puntaje: ${score} / 20`;
+}
+function next(){
+ if(index<quiz.length-1){index++;render();}else finish();
+}
+function finish(){
+ $('quizPanel').classList.add('hidden');$('results').classList.remove('hidden');
+ $('progress').style.width='100%';
+ const pct=score/20*100;
+ $('finalScore').textContent=`${score} / 20 puntos (${pct} %)`;
+ $('studentSummary').textContent=`Estudiante: ${$('studentName').value} · ${$('grade').value} · Fecha: ${$('date').value}`;
+}
+$('nextBtn').addEventListener('click',next);
+$('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')start();});
+const startBtn=document.createElement('button');startBtn.className='primary';startBtn.textContent='Iniciar cuestionario';startBtn.onclick=start;$('student').appendChild(startBtn);
+</script></body></html>
