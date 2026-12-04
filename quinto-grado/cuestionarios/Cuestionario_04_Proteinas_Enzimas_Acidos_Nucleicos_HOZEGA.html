@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario N.º 04 – Proteínas, Enzimas y Ácidos Nucleicos | HOZEGA</title>
+<style>
+:root{--navy:#17365d;--blue:#245b91;--light:#eef4fa;--green:#d9ead3;--red:#f4cccc;--border:#cbd5e1}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#1f2937;font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+main{max-width:900px;margin:24px auto;padding:0 16px}.sheet{background:white;border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:0 4px 16px #1f293710}
+header{text-align:center;border-bottom:3px solid var(--navy);padding-bottom:16px;margin-bottom:20px}
+h1{font-size:1.45rem;color:var(--navy);margin:8px 0}h2{font-size:1.1rem;color:var(--navy)}
+.sub{font-weight:bold;color:#475569}.motto{font-style:italic;color:#64748b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:bold;font-size:.9rem;margin-bottom:4px}
+input{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font-size:1rem}
+.instructions{background:var(--light);padding:14px;border-radius:10px;margin:18px 0}
+button{border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#64748b}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.progress{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#2d6a9f;width:0;transition:width .2s}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:bold;color:#475569}
+.question{border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:18px}
+.qtitle{font-weight:bold;font-size:1.08rem;margin:0 0 14px}.option{display:block;border:1px solid #cbd5e1;border-radius:9px;padding:12px;margin:9px 0;cursor:pointer}
+.option input{width:auto;margin-right:8px}.option.correct{background:var(--green);border-color:#6aa56a}.option.wrong{background:var(--red);border-color:#c66}
+.feedback{font-size:.92rem;margin:7px 0 0 26px;color:#334155}.status{font-weight:bold;margin-top:12px}
+.result{background:#eef4fa;border-radius:12px;padding:20px;margin-top:20px}.score{font-size:2rem;font-weight:bold;color:var(--navy)}
+.small{font-size:.9rem;color:#64748b}.hidden{display:none}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.sheet{padding:18px}h1{font-size:1.2rem}}
+@media print{body{background:white}main{margin:0;max-width:none}.sheet{box-shadow:none;border:0}.actions,button{display:none}}
+</style></head>
+<body><a href="../index.html" style="position:fixed;z-index:9999;top:10px;left:10px;background:#7f1d1d;color:#fff;padding:9px 13px;border-radius:9px;text-decoration:none;font:600 14px Arial;box-shadow:0 2px 8px #0003">← Volver al portal HOZEGA</a><main><section class="sheet">
+<header><div class="sub">IES SECUNDARIA JEC “HORACIO ZEVALLOS GÁMEZ” – HOZEGA</div>
+<div>Palca – Lampa – Puno | Año escolar 2026</div><h1>CUESTIONARIO DE APRENDIZAJE DE BIOLOGÍA N.º 04</h1>
+<div class="sub">PROTEÍNAS, ENZIMAS Y ÁCIDOS NUCLEICOS</div><div class="motto">“Líder Pionero de la sabiduría”</div></header>
+<section id="intro">
+<h2>I. Datos informativos</h2>
+<div class="grid">
+<div class="field"><label for="student">Apellidos y nombres del estudiante</label><input id="student" placeholder="Escribe tus apellidos y nombres"></div>
+<div class="field"><label for="grade">Grado y sección</label><input id="grade" value="5.º de secundaria"></div>
+<div class="field"><label for="date">Fecha</label><input id="date" type="date"></div>
+<div class="field"><label for="teacher">Docente</label><input id="teacher" value="Lic. Darío Rey Mamani Supo" readonly></div>
+</div>
+<h2>II. Propósito de aprendizaje</h2>
+<p>Explicar la composición, estructura y funciones de las proteínas; reconocer la acción específica de las enzimas; e identificar la estructura, clasificación y funciones del ADN y ARN, relacionándolos con los procesos celulares y la herencia.</p>
+<div class="instructions"><b>III. Indicaciones</b><ul>
+<li>El banco contiene 20 preguntas; en cada ejecución se seleccionan aleatoriamente 10.</li>
+<li>Cada pregunta vale 2 puntos. La calificación máxima es 20 puntos.</li>
+<li>Tienes dos intentos para responder cada pregunta. Si fallas ambos, se mostrará la respuesta correcta y su explicación.</li>
+<li>Lee todas las alternativas antes de responder. La retroalimentación explica por qué cada opción es correcta o incorrecta.</li>
+<li>Al finalizar, revisa tu puntaje y completa la autoevaluación.</li></ul></div>
+<button id="start">Iniciar cuestionario</button>
+</section>
+<section id="quiz" class="hidden">
+<div class="meta"><span id="counter">Pregunta 1 de 10</span><span id="points">Puntaje: 0 / 20</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="questionArea"></div>
+<div class="actions"><button id="next" disabled>Siguiente pregunta</button></div>
+</section>
+<section id="finish" class="hidden">
+<div class="result"><h2>IV. Resultado de aprendizaje</h2><div class="score" id="score"></div><p id="message"></p><p id="summary"></p></div>
+<h2>V. Autoevaluación</h2>
+<p>Marca la opción que representa tu desempeño:</p>
+<div id="self">
+<label class="option"><input type="radio" name="self" value="Logré comprender los conceptos y puedo explicarlos."> Logré comprender los conceptos y puedo explicarlos.</label>
+<label class="option"><input type="radio" name="self" value="Estoy en proceso; necesito repasar algunos contenidos."> Estoy en proceso; necesito repasar algunos contenidos.</label>
+<label class="option"><input type="radio" name="self" value="Necesito apoyo y más práctica para alcanzar el propósito."> Necesito apoyo y más práctica para alcanzar el propósito.</label>
+</div>
+<p id="selfResult" class="small"></p>
+<div class="actions"><button onclick="window.print()">Imprimir resultado</button><button class="secondary" id="restart">Volver a intentar con otras preguntas</button></div>
+</section>
+<footer class="small" style="text-align:center;border-top:1px solid #ddd;margin-top:24px;padding-top:12px">Área: Ciencia y Tecnología – Biología | Elaborado para 5.º grado de secundaria | Lic. Darío Rey</footer>
+</section></main>
+<script>
+const BANK = [{"id": 1, "q": "¿Qué elementos químicos constituyen básicamente a las proteínas?", "opts": [{"t": "Carbono, hidrógeno, oxígeno y nitrógeno", "ok": true, "fb": "Estos cuatro elementos forman la composición básica indicada para las proteínas."}, {"t": "Carbono, sodio, cloro y hierro", "ok": false, "fb": "El sodio y el cloro no sustituyen al nitrógeno como componentes básicos."}, {"t": "Hidrógeno, calcio, fósforo y potasio", "ok": false, "fb": "El calcio y el potasio no son los elementos básicos señalados."}, {"t": "Oxígeno, nitrógeno, yodo y magnesio", "ok": false, "fb": "El yodo y el magnesio pueden aparecer en ciertos contextos, pero no constituyen la composición básica."}]}, {"id": 2, "q": "¿Cuál es el monómero que forma las proteínas?", "opts": [{"t": "Ácido graso", "ok": false, "fb": "Los ácidos grasos son componentes de ciertos lípidos."}, {"t": "Nucleótido", "ok": false, "fb": "Los nucleótidos forman los ácidos nucleicos."}, {"t": "Aminoácido", "ok": true, "fb": "Los aminoácidos se unen para construir cadenas proteicas."}, {"t": "Monosacárido", "ok": false, "fb": "Los monosacáridos son unidades de los glúcidos."}]}, {"id": 3, "q": "¿Qué tipo de enlace une a los aminoácidos en una cadena proteica?", "opts": [{"t": "Enlace fosfodiéster", "ok": false, "fb": "El enlace fosfodiéster une nucleótidos en los ácidos nucleicos."}, {"t": "Enlace peptídico", "ok": true, "fb": "El enlace peptídico se forma entre el grupo carboxilo de un aminoácido y el grupo amino de otro."}, {"t": "Enlace glucosídico", "ok": false, "fb": "El enlace glucosídico une monosacáridos."}, {"t": "Puente de hidrógeno", "ok": false, "fb": "Los puentes de hidrógeno estabilizan ciertas estructuras, pero no son el enlace que forma la cadena primaria."}]}, {"id": 4, "q": "¿Qué proteína aporta resistencia y tensión a la piel y los huesos?", "opts": [{"t": "Elastina", "ok": false, "fb": "La elastina permite el estiramiento elástico de algunos tejidos."}, {"t": "Hemoglobina", "ok": false, "fb": "La hemoglobina transporta oxígeno en la sangre."}, {"t": "Insulina", "ok": false, "fb": "La insulina es una hormona que regula la glucosa sanguínea."}, {"t": "Colágeno", "ok": true, "fb": "El colágeno contribuye a la resistencia de la piel y los huesos."}]}, {"id": 5, "q": "¿Qué función cumple principalmente la hemoglobina?", "opts": [{"t": "Transportar oxígeno en la sangre", "ok": true, "fb": "La hemoglobina transporta oxígeno desde los órganos respiratorios hacia los tejidos."}, {"t": "Almacenar información hereditaria", "ok": false, "fb": "La información hereditaria se almacena principalmente en el ADN."}, {"t": "Acelerar la digestión de almidón", "ok": false, "fb": "La digestión del almidón depende de enzimas como la amilasa."}, {"t": "Formar la pared celular vegetal", "ok": false, "fb": "La pared celular vegetal está formada principalmente por celulosa."}]}, {"id": 6, "q": "¿Qué caracteriza a la estructura primaria de una proteína?", "opts": [{"t": "La unión de varias cadenas polipeptídicas", "ok": false, "fb": "La unión de varias cadenas corresponde a la estructura cuaternaria."}, {"t": "La secuencia y el orden de sus aminoácidos", "ok": true, "fb": "La estructura primaria es la secuencia lineal de aminoácidos."}, {"t": "El plegamiento globular de toda la proteína", "ok": false, "fb": "El plegamiento tridimensional compacto caracteriza la estructura terciaria."}, {"t": "La formación exclusiva de una hélice alfa", "ok": false, "fb": "La hélice alfa es una forma posible de estructura secundaria."}]}, {"id": 7, "q": "¿Qué interacción estabiliza principalmente la hélice alfa de la estructura secundaria?", "opts": [{"t": "Enlaces glucosídicos", "ok": false, "fb": "Los enlaces glucosídicos unen azúcares."}, {"t": "Enlaces fosfodiéster", "ok": false, "fb": "Los enlaces fosfodiéster unen nucleótidos."}, {"t": "Puentes de hidrógeno", "ok": true, "fb": "Los puentes de hidrógeno estabilizan la hélice alfa entre grupos del esqueleto peptídico."}, {"t": "Enlaces iónicos entre nucleótidos", "ok": false, "fb": "Los enlaces entre nucleótidos no describen la estabilización de la hélice alfa proteica."}]}, {"id": 8, "q": "¿Qué ocurre en la estructura cuaternaria de una proteína?", "opts": [{"t": "Se ordenan los aminoácidos en una secuencia", "ok": false, "fb": "La secuencia de aminoácidos define la estructura primaria."}, {"t": "Se forma una sola hélice alfa", "ok": false, "fb": "La hélice alfa corresponde a una conformación secundaria."}, {"t": "Se unen monosacáridos en cadenas", "ok": false, "fb": "La unión de monosacáridos forma polisacáridos."}, {"t": "Se asocian varias cadenas polipeptídicas", "ok": true, "fb": "La estructura cuaternaria aparece cuando se asocian varias cadenas polipeptídicas."}]}, {"id": 9, "q": "¿Cómo se clasifican las proteínas formadas únicamente por aminoácidos?", "opts": [{"t": "Holoproteínas", "ok": true, "fb": "Las holoproteínas están constituidas solamente por aminoácidos."}, {"t": "Heteroproteínas", "ok": false, "fb": "Las heteroproteínas incluyen una fracción no proteica o grupo prostético."}, {"t": "Lipoproteínas", "ok": false, "fb": "Las lipoproteínas son proteínas conjugadas asociadas a lípidos."}, {"t": "Cromoproteínas", "ok": false, "fb": "Las cromoproteínas poseen un componente pigmentado."}]}, {"id": 10, "q": "¿Qué es una enzima?", "opts": [{"t": "Una molécula que almacena genes", "ok": false, "fb": "El almacenamiento de genes corresponde al ADN."}, {"t": "Un biocatalizador que acelera reacciones químicas", "ok": true, "fb": "Las enzimas actúan como catalizadores biológicos y aceleran reacciones."}, {"t": "Un lípido que forma membranas", "ok": false, "fb": "Los fosfolípidos, no las enzimas, son componentes principales de membranas."}, {"t": "Un producto final que se consume en toda reacción", "ok": false, "fb": "Las enzimas no se consumen irreversiblemente durante la catálisis."}]}, {"id": 11, "q": "¿Sobre qué molécula actúa una enzima durante una reacción?", "opts": [{"t": "Producto", "ok": false, "fb": "El producto se obtiene al finalizar la reacción catalizada."}, {"t": "Cofactor", "ok": false, "fb": "Un cofactor puede ayudar a algunas enzimas, pero no es la molécula sobre la que actúa el sitio catalítico."}, {"t": "Sustrato", "ok": true, "fb": "El sustrato es la molécula reconocida y transformada por la enzima."}, {"t": "Nucleótido", "ok": false, "fb": "Un nucleótido puede ser sustrato en ciertas reacciones, pero el término general es sustrato."}]}, {"id": 12, "q": "¿Qué significa que una enzima presenta especificidad de sustrato?", "opts": [{"t": "Actúa con cualquier molécula sin distinción", "ok": false, "fb": "La acción enzimática no es indiscriminada; reconoce sustratos específicos."}, {"t": "Se transforma permanentemente al terminar la reacción", "ok": false, "fb": "La enzima conserva su estructura global y puede reutilizarse."}, {"t": "Produce siempre varios productos distintos", "ok": false, "fb": "La especificidad contribuye a que la reacción no genere productos secundarios indiscriminados."}, {"t": "Reconoce determinados sustratos de manera selectiva", "ok": true, "fb": "La especificidad de sustrato significa reconocimiento selectivo de determinadas moléculas."}]}, {"id": 13, "q": "¿Qué nombre recibe la región de la enzima donde se une el sustrato?", "opts": [{"t": "Centro activo", "ok": true, "fb": "El centro activo es la región específica que interactúa con el sustrato."}, {"t": "Grupo fosfato", "ok": false, "fb": "El grupo fosfato forma parte de nucleótidos y otras moléculas."}, {"t": "Cadena lateral R", "ok": false, "fb": "La cadena lateral R caracteriza a cada aminoácido."}, {"t": "Enlace peptídico", "ok": false, "fb": "El enlace peptídico une aminoácidos entre sí."}]}, {"id": 14, "q": "¿Cómo se denomina un componente auxiliar inorgánico que ayuda a una enzima?", "opts": [{"t": "Coenzima", "ok": false, "fb": "Una coenzima es una molécula orgánica auxiliar."}, {"t": "Cofactor", "ok": true, "fb": "Un cofactor puede ser un ion o una molécula inorgánica que ayuda a la enzima."}, {"t": "Sustrato", "ok": false, "fb": "El sustrato es la molécula sobre la que actúa la enzima."}, {"t": "Polipéptido", "ok": false, "fb": "Un polipéptido es una cadena de aminoácidos."}]}, {"id": 15, "q": "¿Cuál es la unidad estructural de los ácidos nucleicos?", "opts": [{"t": "Aminoácido", "ok": false, "fb": "Los aminoácidos son unidades de las proteínas."}, {"t": "Ácido graso", "ok": false, "fb": "Los ácidos grasos son componentes de lípidos."}, {"t": "Nucleótido", "ok": true, "fb": "Los nucleótidos son los monómeros que forman ADN y ARN."}, {"t": "Glicerol", "ok": false, "fb": "El glicerol forma parte de algunos lípidos."}]}, {"id": 16, "q": "¿Qué tres componentes forman un nucleótido?", "opts": [{"t": "Aminoácido, glucosa y fosfato", "ok": false, "fb": "Esa combinación no corresponde a la estructura de un nucleótido."}, {"t": "Glicerol, ácido graso y base", "ok": false, "fb": "Glicerol y ácidos grasos son componentes lipídicos."}, {"t": "Ribosa, aminoácido y lípido", "ok": false, "fb": "Un aminoácido no es uno de los tres componentes del nucleótido."}, {"t": "Pentosa, grupo fosfato y base nitrogenada", "ok": true, "fb": "Un nucleótido contiene una pentosa, un grupo fosfato y una base nitrogenada."}]}, {"id": 17, "q": "¿Cuál es la función principal del ADN?", "opts": [{"t": "Almacenar y transmitir información hereditaria", "ok": true, "fb": "El ADN contiene la información genética y permite su transmisión hereditaria."}, {"t": "Transportar aminoácidos al ribosoma", "ok": false, "fb": "El ARN de transferencia transporta aminoácidos al ribosoma."}, {"t": "Acelerar todas las reacciones celulares", "ok": false, "fb": "Las enzimas catalizan reacciones celulares; esa no es la función principal del ADN."}, {"t": "Formar directamente la membrana plasmática", "ok": false, "fb": "La membrana plasmática está formada principalmente por lípidos y proteínas."}]}, {"id": 18, "q": "¿Qué bases nitrogenadas se aparean en el ADN?", "opts": [{"t": "Adenina-citosina y guanina-timina", "ok": false, "fb": "Esos pares no corresponden al apareamiento complementario del ADN."}, {"t": "Adenina-timina y citosina-guanina", "ok": true, "fb": "En el ADN, adenina se aparea con timina y citosina con guanina."}, {"t": "Adenina-uracilo y citosina-guanina", "ok": false, "fb": "El uracilo es característico del ARN y reemplaza a la timina."}, {"t": "Timina-uracilo y adenina-guanina", "ok": false, "fb": "Timina y uracilo no se aparean entre sí como par complementario del ADN."}]}, {"id": 19, "q": "¿Qué azúcar contiene el ARN?", "opts": [{"t": "Desoxirribosa", "ok": false, "fb": "La desoxirribosa es el azúcar del ADN."}, {"t": "Glucosa", "ok": false, "fb": "La glucosa es un monosacárido energético, no la pentosa del ARN."}, {"t": "Ribosa", "ok": true, "fb": "El ARN contiene ribosa como azúcar pentosa."}, {"t": "Fructosa", "ok": false, "fb": "La fructosa es un monosacárido y no forma parte del esqueleto típico del ARN."}]}, {"id": 20, "q": "¿Qué tipo de ARN lleva la copia de la información del ADN hacia los ribosomas?", "opts": [{"t": "ARN de transferencia (ARNt)", "ok": false, "fb": "El ARNt transporta aminoácidos al ribosoma."}, {"t": "ARN ribosómico (ARNr)", "ok": false, "fb": "El ARNr forma parte estructural y funcional de los ribosomas."}, {"t": "ARN nuclear exclusivamente", "ok": false, "fb": "La opción no identifica uno de los tres tipos principales estudiados."}, {"t": "ARN mensajero (ARNm)", "ok": true, "fb": "El ARNm lleva la información copiada del ADN y sirve de molde para la síntesis proteica."}]}];
+let selected=[], index=0, score=0, answered=0;
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function startQuiz(){
+ selected=shuffle(BANK).slice(0,10).map(q=>({...q,opts:shuffle(q.opts),tries:0,done:false}));
+ index=0;score=0;answered=0;
+ document.getElementById('intro').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');
+ render();
+}
+function render(){
+ const q=selected[index];document.getElementById('counter').textContent=`Pregunta ${index+1} de 10`;
+ document.getElementById('points').textContent=`Puntaje: ${score} / 20`;
+ document.getElementById('bar').style.width=`${index/10*100}%`;
+ document.getElementById('next').disabled=true;
+ const area=document.getElementById('questionArea');area.innerHTML='';
+ const card=document.createElement('div');card.className='question';
+ const title=document.createElement('p');title.className='qtitle';title.textContent=`${index+1}. ${q.q}`;card.appendChild(title);
+ q.opts.forEach((o,k)=>{
+  const label=document.createElement('label');label.className='option';label.id=`opt${k}`;
+  const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.value=k;
+  radio.addEventListener('change',()=>choose(k));
+  label.appendChild(radio);label.append(document.createTextNode(` ${String.fromCharCode(65+k)}. ${o.t}`));
+  const fb=document.createElement('div');fb.className='feedback hidden';fb.id=`fb${k}`;fb.textContent=o.fb;label.appendChild(fb);card.appendChild(label);
+ });
+ const status=document.createElement('div');status.className='status';status.id='status';card.appendChild(status);area.appendChild(card);
+}
+function choose(k){
+ const q=selected[index];if(q.done)return;
+ q.tries++;const chosen=q.opts[k];const status=document.getElementById('status');
+ if(chosen.ok){q.done=true;score+=2;answered++;status.textContent='¡Respuesta correcta! Has obtenido 2 puntos.';status.style.color='#23723b';showFeedback(q,k,true);}
+ else if(q.tries<2){status.textContent='Respuesta incorrecta. Revisa la explicación y vuelve a intentarlo.';status.style.color='#a33';document.getElementById(`opt${k}`).classList.add('wrong');document.getElementById(`fb${k}`).classList.remove('hidden');}
+ else{q.done=true;answered++;status.textContent='Se agotaron los dos intentos. Observa la respuesta correcta y su explicación.';status.style.color='#a33';showFeedback(q,k,false);}
+ document.getElementById('points').textContent=`Puntaje: ${score} / 20`;
+ if(q.done)document.getElementById('next').disabled=false;
+}
+function showFeedback(q,chosen,correct){
+ q.opts.forEach((o,k)=>{
+  const lab=document.getElementById(`opt${k}`);lab.querySelector('input').disabled=true;
+  document.getElementById(`fb${k}`).classList.remove('hidden');
+  if(o.ok)lab.classList.add('correct');
+  else if(k===chosen)lab.classList.add('wrong');
+ });
+}
+document.getElementById('start').addEventListener('click',()=>{
+ const name=document.getElementById('student').value.trim();
+ if(!name){alert('Por favor, escribe tus apellidos y nombres antes de iniciar.');return;}
+ startQuiz();
+});
+document.getElementById('next').addEventListener('click',()=>{
+ if(index<9){index++;render();}else finish();
+});
+function finish(){
+ document.getElementById('quiz').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');
+ document.getElementById('bar').style.width='100%';
+ document.getElementById('score').textContent=`${score} / 20`;
+ let msg=score>=18?'¡Excelente desempeño!':score>=14?'¡Buen trabajo! Refuerza los contenidos que te resultaron difíciles.':score>=11?'Estás avanzando; vuelve a revisar las explicaciones.':'Necesitas repasar los temas y practicar nuevamente.';
+ document.getElementById('message').textContent=msg;
+ document.getElementById('summary').textContent=`Respuestas correctas: ${score/2} de 10. Preguntas respondidas: ${answered} de 10. Estudiante: ${document.getElementById('student').value}.`;
+}
+document.querySelectorAll('input[name="self"]').forEach(el=>el.addEventListener('change',()=>document.getElementById('selfResult').textContent='Autoevaluación registrada: '+el.value));
+document.getElementById('restart').addEventListener('click',()=>{document.getElementById('finish').classList.add('hidden');document.getElementById('intro').classList.remove('hidden');});
+</script></body></html>
