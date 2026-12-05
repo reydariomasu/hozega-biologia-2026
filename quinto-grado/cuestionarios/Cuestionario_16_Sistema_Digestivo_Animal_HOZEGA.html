@@ -72,7 +72,7 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math
 function start(){
  const name=$('studentName').value.trim(), grade=$('grade').value.trim(), date=$('date').value;
  if(!name||!grade||!date){alert('Completa nombre y apellidos, grado y sección, y fecha antes de iniciar.');return;}
- quiz=shuffle(bank).slice(0,10).map(q=>{let opts=shuffle(q.options);return {...q,options:opts,correct:opts.findIndex(o=>o[2]===1)};});
+ quiz=shuffle(bank).slice(0,10).map(q=>{const question=Array.isArray(q)?q[0]:q.question;const sourceOptions=Array.isArray(q)?q[1]:q.options;const opts=shuffle(sourceOptions);return {question,options:opts,correct:opts.findIndex(o=>o[2]===1)};});
  $('student').classList.add('hidden');render();
 }
 function render(){
