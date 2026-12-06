@@ -26,14 +26,16 @@ create table if not exists public.exam_events (
   school_year integer not null default 2026,
   exam_date date not null default date '2026-12-18',
   scheduled_start timestamptz,
-  duration_minutes integer not null default 60 check (duration_minutes = 60),
+  scheduled_end timestamptz,
+  duration_minutes integer not null default 60 check (duration_minutes between 1 and 1440),
   question_count integer not null default 40 check (question_count = 40),
   max_score numeric(5,2) not null default 20 check (max_score = 20),
   status text not null default 'draft'
     check (status in ('draft','scheduled','open','closed','cancelled')),
   created_by uuid references auth.users(id),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  check (scheduled_end is null or scheduled_start is null or scheduled_end > scheduled_start)
 );
 
 create table if not exists public.question_bank (
