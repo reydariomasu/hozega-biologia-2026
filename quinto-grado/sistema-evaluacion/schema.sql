@@ -103,41 +103,58 @@ alter table public.exam_attempts enable row level security;
 alter table public.attempt_items enable row level security;
 alter table public.attempt_answers enable row level security;
 
+-- Función auxiliar SECURITY DEFINER para evitar recursión de RLS en admin_users.
+create or replace function public.is_hozega_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.admin_users a
+    where a.user_id = (select auth.uid())
+  );
+$;
+
+revoke all on function public.is_hozega_admin() from public;
+grant execute on function public.is_hozega_admin() to authenticated;
+
 -- Solo administradores autenticados pueden consultar y administrar el conjunto.
 create policy "admins manage admin_users"
 on public.admin_users for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 create policy "admins manage roster"
 on public.student_roster for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 create policy "admins manage exam events"
 on public.exam_events for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 create policy "admins manage question bank"
 on public.question_bank for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 create policy "admins manage attempts"
 on public.exam_attempts for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 create policy "admins manage attempt items"
 on public.attempt_items for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 create policy "admins manage answers"
 on public.attempt_answers for all to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()))
-with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+using (public.is_hozega_admin())
+with check (public.is_hozega_admin());
 
 -- IMPORTANTE:
 -- 1) No añadir políticas anon que expongan question_bank/correct_option_index.
