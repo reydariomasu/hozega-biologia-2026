@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restablecer contraseña | HOZEGA</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f3f6fb;font-family:system-ui;color:#172033}
+main{width:min(100%,460px);background:white;border:1px solid #dce3ee;border-radius:16px;padding:28px;box-shadow:0 12px 36px #15213b12}
+h1{font-size:23px}.muted{color:#536078;line-height:1.5}label{display:block;font-weight:650;margin:16px 0 7px}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:9px;background:#244f91;color:white;font-weight:700;font-size:15px;cursor:pointer}
+.status{margin-top:16px;padding:13px;border-radius:9px;background:#f1f5f9;white-space:pre-wrap}.ok{background:#ecfdf3;color:#166534}.bad{background:#fff1f2;color:#9f1239}
+</style></head>
+<body><main>
+<div style="font-weight:800;color:#315b9a;letter-spacing:.1em">IES HOZEGA · 2026</div>
+<h1>Crear nueva contraseña</h1>
+<p class="muted">Use esta página después de abrir el enlace de recuperación enviado a su correo. Escriba una contraseña nueva y confírmela.</p>
+<form id="form">
+<label for="pw">Nueva contraseña</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>
+<label for="pw2">Repita la nueva contraseña</label><input id="pw2" type="password" minlength="8" autocomplete="new-password" required>
+<button id="save" type="submit">Guardar nueva contraseña</button>
+</form>
+<div id="status" class="status">Esperando validación del enlace de recuperación…</div>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://pujjoqswzsncmmpsvndy.supabase.co','sb_publishable_p0fpOGf_tw502Maz62A97g_5aBduFBC');
+const form=document.querySelector('#form'),status=document.querySelector('#status'),save=document.querySelector('#save');
+let recoveryReady=false;
+function show(t,c=''){status.textContent=t;status.className='status '+c}
+function enable(){recoveryReady=true;show('Enlace validado. Ya puede establecer su nueva contraseña.','ok')}
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session)enable()});
+const {data:{session}}=await supabase.auth.getSession();
+if(session) enable();
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const a=document.querySelector('#pw').value,b=document.querySelector('#pw2').value;
+ if(!recoveryReady){show('El enlace no está validado. Vuelva a solicitar la recuperación desde la página de acceso.','bad');return}
+ if(a!==b){show('Las contraseñas no coinciden.','bad');return}
+ if(a.length<8){show('Use al menos 8 caracteres.','bad');return}
+ save.disabled=true;save.textContent='Guardando…';
+ const {error}=await supabase.auth.updateUser({password:a});
+ document.querySelector('#pw').value='';document.querySelector('#pw2').value='';
+ if(error){show('No se pudo actualizar la contraseña: '+error.message,'bad');save.disabled=false;save.textContent='Guardar nueva contraseña'}
+ else{show('Contraseña actualizada correctamente. Vuelva a la página de acceso e inicie sesión con su correo y la nueva contraseña.','ok');form.classList.add('hidden')}
+});
+</script></body></html>
