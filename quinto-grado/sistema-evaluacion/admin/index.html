@@ -26,6 +26,7 @@
   <div class="motto">Líder Pionero de la sabiduría</div>
   <h1>Acceso administrativo</h1>
   <p>Prueba de autenticación y permisos del sistema de evaluación digital. Ingrese con el usuario creado en Supabase Auth.</p>
+  <button id="forgot" type="button" style="background:#e8eef8;color:#244f91;margin:8px 0 0">Olvidé mi contraseña</button>
   <form id="login">
     <label for="email">Correo electrónico</label>
     <input id="email" type="email" autocomplete="username" required>
@@ -71,6 +72,20 @@
       show('La sesión está iniciada (' + user.email + '), pero la función devolvió false.\nRevise que este mismo UID esté registrado en public.admin_users y que la función is_hozega_admin() esté desplegada correctamente.', 'bad');
     }
   }
+
+  document.querySelector('#forgot').addEventListener('click', async () => {
+    const email = document.querySelector('#email').value.trim();
+    if (!email) {
+      show('Escriba primero su correo electrónico y luego pulse «Olvidé mi contraseña».', 'bad');
+      document.querySelector('#email').focus();
+      return;
+    }
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://reydariomasu.github.io/hozega-biologia-2026/quinto-grado/sistema-evaluacion/admin/reset-password/'
+    });
+    if (error) show('No se pudo solicitar el restablecimiento: ' + error.message, 'bad');
+    else show('Solicitud enviada. Revise la bandeja de entrada y la carpeta Spam de ' + email + '. Abra el enlace de recuperación para crear una contraseña nueva.', 'ok');
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
